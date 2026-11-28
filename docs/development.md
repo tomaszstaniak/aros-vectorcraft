@@ -161,8 +161,11 @@ from DOS first. A start-up entry raises the program's stack to 16 MiB. `vectorcr
 its command on a thread with its own stack. Both programs give the threads they start 8 MiB
 stacks (`RUST_MIN_STACK`, unless set): AROS has no guard page, and the thread that opens a file
 in the background overran std's 2 MiB default on ABIv11. Release builds use whole-program LTO
-(`craft.py build --lto fat`) and patch 0008's size-optimised profile: at opt-level 3 the
-program is about 170 MB, over the 128 MiB the AROS package manager takes per file.
+(`craft.py build --lto fat`, one `-p` package at a time: each link takes 5 to 8 GB) and patch 0008's size-optimised profile: at opt-level 3 the
+program is about 170 MB, over the 128 MiB the AROS package manager takes per file. The ABIv11 release build also
+needs `VECTORCRAFT_PANIC=abort` (`release.json` checks the strategy, the target's default is
+unwind): with unwind tables its archive is over the 64 MiB the package manager downloads. Do not
+use opt-level z: with fat LTO each link grew to about 78 GB.
 
 Not available on AROS, and reported as such: printing (File > Print saves a PDF), the
 single-instance hand-off, the control channel (`--control` is refused), floating panels in

@@ -1,7 +1,8 @@
 .KEY RUNDIR/A,MACHINE/A
 .BRA [
 .KET ]
-; Upgrade check with apkg from local indexes, everything under RAM:. Payload in RAM:ctest: apkg,
+; Upgrade check with apkg from local indexes, everything under RAM:. The previous release's
+; window must be closed by hand (its close gadget). Payload in RAM:ctest: apkg,
 ; vc-old.zip + idx-old.json (the previous release), vc.zip + idx.json (the new package),
 ; steps-pkg.json, steps-pkg2.json, shapes.svg, run-use.
 ; Execute RAM:ctest/run-upgrade <results directory> <machine name>
@@ -26,6 +27,17 @@ Copy RAM:ctest/vc.zip RAM:pk/cache/vectorcraft.new.zip
 RAM:ctest/apkg --root RAM:pk --machine [MACHINE] --index RAM:ctest/idx.json outdated >[RUNDIR]/outdated.txt
 RAM:ctest/apkg --root RAM:pk --machine [MACHINE] --index RAM:ctest/idx.json upgrade vectorcraft --yes >[RUNDIR]/upgrade.txt
 Echo $RC >[RUNDIR]/upgrade.rc
+; apkg does not order the test releases' versions against 0.24.1 and refuses the upgrade.
+; The path in the release notes: remove (VectorCraftData stays in the drawer), rename the
+; drawer, install, move VectorCraftData back.
+RAM:ctest/apkg --root RAM:pk --machine [MACHINE] --index RAM:ctest/idx-old.json remove vectorcraft --yes >[RUNDIR]/old-remove.txt
+Echo $RC >[RUNDIR]/old-remove.rc
+Rename RAM:pk/VectorCraft RAM:pk/VectorCraft-old
+Copy RAM:ctest/vc.zip RAM:pk/cache/vectorcraft.zip
+RAM:ctest/apkg --root RAM:pk --machine [MACHINE] --index RAM:ctest/idx.json install vectorcraft --yes >[RUNDIR]/new-install.txt
+Echo $RC >[RUNDIR]/new-install.rc
+Rename RAM:pk/VectorCraft-old/VectorCraftData RAM:pk/VectorCraft/VectorCraftData
+Delete RAM:pk/VectorCraft-old
 RAM:ctest/apkg --root RAM:pk --machine [MACHINE] --index RAM:ctest/idx.json verify vectorcraft >[RUNDIR]/verify.txt
 Echo $RC >[RUNDIR]/verify.rc
 List RAM:pk/VectorCraft ALL >[RUNDIR]/after-upgrade.txt

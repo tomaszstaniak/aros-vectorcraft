@@ -4,11 +4,11 @@ An AROS port of [VectorCraft](https://github.com/storytold/vectorcraft), a vecto
 
 ## Download and run
 
-[Download 0.24.1](https://github.com/tomaszstaniak/aros-vectorcraft/releases/tag/v0.24.1-r1) for one of these systems, or install `vectorcraft` with arospkg:
+[Download 0.24.1](https://github.com/tomaszstaniak/aros-vectorcraft/releases/tag/v0.24.1-r2) for one of these systems, or install `vectorcraft` with arospkg:
 
 | Package | System |
 |---|---|
-| `VectorCraft-0.24.1-r1-aros-x86_64-abiv11-pc.zip` | AROS x86_64, ABIv11 distributions |
+| `VectorCraft-0.24.1-r2-aros-x86_64-abiv11-pc.zip` | AROS x86_64, ABIv11 distributions |
 | `VectorCraft-0.24.1-r1-aros-x86_64-abiv1-pc.zip` | AROS x86_64, mainline ABIv1 (nightly 2026-11-24 or later) |
 | `VectorCraft-0.24.1-r1-aros-aarch64-abiv1-raspi.zip` | AROS on Raspberry Pi, AArch64 ABIv1 (nightly 2026-11-24 or later) |
 

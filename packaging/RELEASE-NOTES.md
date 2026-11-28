@@ -6,10 +6,12 @@ The AROS port of VectorCraft 0.24.1, a vector drawing program. It is built from 
 
 | File | System |
 |---|---|
-| `VectorCraft-0.24.1-r1-aros-x86_64-abiv11-pc.zip` | AROS x86_64, ABIv11 distributions |
+| `VectorCraft-0.24.1-r2-aros-x86_64-abiv11-pc.zip` | AROS x86_64, ABIv11 distributions |
 | `VectorCraft-0.24.1-r1-aros-x86_64-abiv1-pc.zip` | AROS x86_64, mainline ABIv1 (nightly 2026-11-24 or later) |
 | `VectorCraft-0.24.1-r1-aros-aarch64-abiv1-raspi.zip` | AROS on Raspberry Pi, AArch64 ABIv1 (nightly 2026-11-24 or later) |
-| `VectorCraft-0.24.1-r1-source.zip` | Port sources, patches, pinned inputs and build recipe |
+| `VectorCraft-0.24.1-r1-source.zip`, `VectorCraft-0.24.1-r2-source.zip` | Port sources, patches, pinned inputs and build recipe (revision 2: the ABIv11 package) |
+
+The ABIv11 package is revision 2, built without unwind tables like the other two: the archive of revision 1 was larger than the 64 MiB the package manager downloads. The mainline x86_64 and Raspberry Pi packages are revision 1.
 
 Each package runs only on the system it was built for. `SHA256SUMS` lists the checksums. The packages can also be installed with the AROS package manager: `apkg install vectorcraft`.
 
