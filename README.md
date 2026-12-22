@@ -4,13 +4,13 @@ An AROS port of [VectorCraft](https://github.com/storytold/vectorcraft), a vecto
 
 ## Download and run
 
-[Download 0.24.1](https://github.com/tomaszstaniak/aros-vectorcraft/releases/tag/v0.24.1-r2) for one of these systems, or install `vectorcraft` with arospkg:
+[Download 0.24.1 (revision 3)](https://github.com/tomaszstaniak/aros-vectorcraft/releases/tag/v0.24.1-r3) for one of these systems, or install `vectorcraft` with arospkg:
 
 | Package | System |
 |---|---|
-| `VectorCraft-0.24.1-r2-aros-x86_64-abiv11-pc.zip` | AROS x86_64, ABIv11 distributions |
-| `VectorCraft-0.24.1-r1-aros-x86_64-abiv1-pc.zip` | AROS x86_64, mainline ABIv1 (nightly 2026-11-24 or later) |
-| `VectorCraft-0.24.1-r1-aros-aarch64-abiv1-raspi.zip` | AROS on Raspberry Pi, AArch64 ABIv1 (nightly 2026-11-24 or later) |
+| `VectorCraft-0.24.1-r3-aros-x86_64-abiv11-pc.zip` | AROS x86_64, ABIv11 distributions |
+| `VectorCraft-0.24.1-r3-aros-x86_64-abiv1-pc.zip` | AROS x86_64, mainline ABIv1 (nightly 2026-11-24 or later) |
+| `VectorCraft-0.24.1-r3-aros-aarch64-abiv1-raspi.zip` | AROS on Raspberry Pi, AArch64 ABIv1 (nightly 2026-11-24 or later) |
 
 Each package runs only on the system it was built for and includes VectorCraft and `vectorcraft-cli`. Unpack the archive anywhere writable and double-click the VectorCraft icon; from a Shell, run `VectorCraft [file]`. The program takes the stack it needs itself. `ReadMe.txt` in the drawer describes installation, the command line and the interface renderer.
 
